@@ -1,0 +1,45 @@
+<h1>Registro de materiales reciclables</h1>
+
+<div class="formulario">
+  <label>Nombre del responsable</label>
+  <input type="text" [(ngModel)]="responsable" />
+
+  <label>Peso recolectado en kilogramos</label>
+  <input type="number" [(ngModel)]="peso" />
+
+  <label>Tipo de material</label>
+  <select [(ngModel)]="material">
+    <option value="">Seleccione...</option>
+    <option value="Papel">Papel</option>
+    <option value="Plástico">Plástico</option>
+    <option value="Cartón">Cartón</option>
+    <option value="Metal">Metal</option>
+  </select>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  <button (click)="registrar()">Registrar</button>
+</div>
+
+<h2>Listado de entregas</h2>
+
+@for (e of entregas; track e.id) {
+  <div class="registro">
+    <span>{{ e.responsable }}</span>
+    <span>{{ e.peso }} kg</span>
+    <span>{{ e.material }}</span>
+    @if (e.peso >= 5) {
+      <strong>Entrega grande</strong>
+    } @else {
+      <strong>Entrega pequeña</strong>
+    }
+    <button (click)="eliminar(e.id)">Eliminar</button>
+  </div>
+} @empty {
+  <p>No hay registros disponibles</p>
+}
+
+<h2>Resumen</h2>
+<p>Total: {{ total }} | Entrega grande: {{ grandes }} | Entrega pequeña: {{ pequenas }}</p>

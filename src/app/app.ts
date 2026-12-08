@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
+import { Reciclaje} from './reciclaje/reciclaje';
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Reciclaje],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
